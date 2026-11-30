@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Client CRM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4f3fb;--sf:#fff;--tx:#1a1633;--mu:#6a6585;--ln:#e4e1f2;--pr:#5b3fd9;--pr2:#d946a8;--pt:#fff;--ok:#12805a;--wr:#9a6208;--er:#b3382c;--okb:#dff3ea;--wrb:#fdf0d5;--erb:#f9e1de;--ib:#e9e5fb;--sh:0 8px 24px rgba(60,40,140,.10);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0c1d;--sf:#191631;--tx:#ece9fb;--mu:#a29db8;--ln:#2d2950;--pr:#9d86ff;--pr2:#f27cc8;--pt:#0e0c1d;--ok:#5ed39b;--wr:#f0b755;--er:#ff8d80;--okb:#143528;--wrb:#3a2b0e;--erb:#3c1a17;--ib:#252046;--sh:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150c1d;--sf:#191631;--tx:#ece9fb;--mu:#a29db8;--ln:#2d2950;--pr:#9d86ff;--pr2:#f27cc8;--pt:#0e0c1d;--ok:#5ed39b;--wr:#f0b755;--er:#ff8d80;--okb:#143528;--wrb:#3a2b0e;--erb:#3c1a17;--ib:#252046;--sh:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,.big{font-family:Sora,Inter,system-ui,sans-serif}
+.hero{background:linear-gradient(120deg,#3b2aa8,#7a3fd9 55%,#d946a8);color:#fff;padding:28px 16px 70px}
+.w{max-width:1120px;margin:0 auto;padding:0 16px}
+.hero .w{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+h1{font-size:28px;font-weight:800;margin:0;letter-spacing:-.02em}
+.hero p{margin:4px 0 0;opacity:.85}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--pr);color:var(--pt);border:0;border-radius:10px;padding:9px 16px;font-weight:600;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.hero .btn{background:#fff;color:#3b2aa8}.hero .btn.g{background:rgba(255,255,255,.16);color:#fff}
+.btn.g{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.btn.d{background:transparent;color:var(--er);border:1px solid var(--ln)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pr2);outline-offset:2px}
+.main{margin-top:-46px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.st{background:var(--sf);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);border-top:4px solid var(--c,var(--pr))}
+.st b{display:block;font:800 30px/1.1 Sora,sans-serif}.st span{color:var(--mu);font-size:13px}
+.panel{background:var(--sf);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
+.panel h2{font-size:15px;margin:0 0 10px}
+.bar{display:grid;grid-template-columns:140px 1fr 26px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bar div{background:var(--ib);border-radius:6px;height:10px}.bar i{display:block;height:10px;border-radius:6px;background:hsl(var(--h) 70% 52%);min-width:3px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tools input,.tools select,.f input,.f textarea{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:9px 12px}
+.tools input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--sf);border-radius:16px;padding:16px;box-shadow:var(--sh);cursor:pointer;border:1px solid transparent;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--pr);transform:translateY(-2px)}
+.top{display:flex;gap:12px;align-items:center}
+.av{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;display:grid;place-items:center;font:800 17px Sora,sans-serif;flex:none}
+.top h3{margin:0;font-size:16px}.mu{color:var(--mu);font-size:13px}
+.pill{margin-left:auto;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.Active{background:var(--okb);color:var(--ok)}.Expiring{background:var(--wrb);color:var(--wr)}.Ended{background:var(--erb);color:var(--er)}.Upcoming{background:var(--ib);color:var(--pr)}
+.pg{height:6px;background:var(--ib);border-radius:4px;margin:12px 0 4px;overflow:hidden}.pg i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--pr2))}
+.dates{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.chip{border-radius:8px;padding:2px 9px;font-size:12.5px;font-weight:600;background:color-mix(in srgb,hsl(var(--h) 75% 50%) 20%,var(--sf));border-left:3px solid hsl(var(--h) 70% 50%)}
+.pv{font-size:13px;color:var(--mu);margin:4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.pv b{color:var(--tx)}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--tx);width:min(760px,96vw);padding:0;max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,8,25,.6)}
+.dh{background:linear-gradient(120deg,#3b2aa8,#7a3fd9 60%,#d946a8);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2}
+.dh h2{margin:0;font-size:18px}.dh .btn{background:rgba(255,255,255,.2);color:#fff;padding:6px 12px}
+.f{padding:6px 20px 20px}
+.f label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
+.f input,.f textarea{width:100%}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{background:var(--sf);border-radius:12px;padding:12px 14px;margin:12px 0;border-left:5px solid hsl(var(--h) 70% 52%)}
+.sc header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.sc h3{margin:0;font-size:15px}
+.sc textarea{min-height:110px;resize:vertical;line-height:1.5}
+.sc .btn{padding:3px 10px;font-size:12px}
+.addrow{display:flex;gap:8px;margin-top:6px}.addrow select{flex:1;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:9px 12px}
+input,textarea{caret-color:var(--pr2)}
+input:focus,textarea:focus{outline:none;border-color:var(--pr2)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--pr2) 35%,transparent),0 0 12px color-mix(in srgb,var(--pr) 35%,transparent)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 2px color-mix(in srgb,var(--pr2) 45%,transparent),0 0 14px color-mix(in srgb,var(--pr) 55%,transparent)}50%{box-shadow:0 0 0 2px var(--pr2),0 0 28px var(--pr)}}
+.typing{animation:glow .7s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.typing{animation:none}}
+.card,.st,.panel,.sc{position:relative;overflow:hidden;transition:box-shadow .25s,border-color .15s,transform .15s}
+.card::before,.st::before,.panel::before,.sc::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--pr2) 26%,transparent),color-mix(in srgb,var(--pr) 12%,transparent) 45%,transparent 72%)}
+.card:hover::before,.st:hover::before,.panel:hover::before,.sc:hover::before{opacity:1}
+.card:hover,.st:hover,.panel:hover,.sc:hover{box-shadow:0 0 0 1px var(--pr2),0 10px 36px color-mix(in srgb,var(--pr) 38%,transparent)}
+#orb{position:fixed;left:0;top:0;width:34px;height:34px;border-radius:50%;pointer-events:none;z-index:9999;opacity:0;background:radial-gradient(circle,color-mix(in srgb,var(--pr2) 75%,transparent),color-mix(in srgb,var(--pr) 35%,transparent) 50%,transparent 72%);filter:blur(2px);transition:opacity .2s}
+@media(hover:none){#orb{display:none}}
+.st{cursor:pointer}.st em{display:block;font-style:normal;font-size:11.5px;color:var(--pr);margin-top:4px}
+.li{display:flex;gap:12px;align-items:center;background:var(--sf);border-radius:12px;padding:10px 12px;margin:8px 0;cursor:pointer;border:1px solid transparent;transition:border-color .15s}.li:hover{border-color:var(--pr2)}.li .nm{font-weight:600}
+.gh{display:flex;gap:8px;align-items:center;margin:16px 0 2px;font-size:13px;color:var(--mu)}
+#lock{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;padding:16px;background:linear-gradient(120deg,#3b2aa8,#7a3fd9 55%,#d946a8)}#lock.hide{display:none}
+.lk{background:var(--sf);border-radius:18px;padding:28px;width:min(360px,100%);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}.lk h2{margin:0 0 2px}
+.lk input[type=password]{width:100%;margin:14px 0 8px;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 12px}
+.rm{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--mu);margin-bottom:14px}#pe{color:var(--er);font-size:13px;margin-top:10px;min-height:18px}
+.pm .no{display:none!important}
+.empty{padding:36px;text-align:center;color:var(--mu);grid-column:1/-1}
+
+.proposal-box{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:13px 14px;margin:14px 0}
+.proposal-box header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.proposal-box h3{font:700 15px Sora,Inter,sans-serif;margin:0}
+.proposal-upload{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.proposal-upload input{max-width:100%;font-size:13px}
+.proposal-file{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid var(--ln);border-radius:10px;margin-top:7px;background:var(--bg)}
+.proposal-file .meta{min-width:0;overflow-wrap:anywhere}
+.proposal-file .actions{display:flex;gap:6px;flex-wrap:wrap;flex:none}
+.proposal-file .btn{padding:5px 9px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center}
+.proposal-help{color:var(--mu);font-size:12px;margin:7px 0 0}
+@media(max-width:520px){.proposal-file{align-items:flex-start;flex-direction:column}.proposal-file .actions{width:100%}}
+
+@media(max-width:520px){.g2{grid-template-columns:1fr}.bar{grid-template-columns:100px 1fr 24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div id="orb"></div><div id="lock"><div class="lk"><div class="av" style="margin:0 auto 10px">🔒</div><h2>Client CRM</h2><p class="mu">Enter password to continue</p><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><label class="rm"><input type="checkbox" id="rm"> Remember on this device</label><button class="btn" id="go" style="width:100%">Unlock</button><div id="pe"></div></div></div>
+<div class="hero"><div class="w"><div><h1>Client CRM</h1><p>Onboarded clients, contract dates and everything we deliver</p></div>
+<div><button class="btn g" id="lkb">Lock</button> <button class="btn g" id="pmb">Present view</button> <button class="btn no" id="addBtn">Add client</button></div></div></div>
+<div class="w main">
+<div class="stats" id="stats"></div>
+<div class="panel"><h2>Services running now (active and expiring clients)</h2><div id="bars"></div></div>
+<div class="tools"><input id="q" placeholder="Search client name or contact"><select id="fs"><option value="">All statuses</option><option>Active</option><option>Expiring</option><option>Ended</option><option>Upcoming</option></select><select id="fv"><option value="">All services</option></select></div>
+<div class="grid" id="grid"></div>
+<p class="mu" style="margin:18px 0 40px">Data is saved in this browser only. Open a client card to paste or edit what you delivered for each service. Changes save automatically.</p>
+</div>
+<dialog id="dlg"><div class="dh"><h2 id="dt">Client</h2><button class="btn" id="cl">Done</button></div><div class="f" id="fb"></div></dialog>
+<dialog id="sd"><div class="dh"><h2 id="sdt">Clients</h2><button class="btn" id="sx">Close</button></div><div class="f" id="sb"></div></dialog>
+<script>
+const SV=["SEO","GMB","Lead Generation","SMM","Virtual Assistant","Website","Content Writing","Paid Ads","Reel Editing"];
+// Proposal PDFs are stored separately in IndexedDB (not localStorage) to support larger files.
+const PDB_NAME="tws_client_crm_files",PDB_VERSION=1,PDB_STORE="proposals";
+let proposalUrls=[];
+function clearProposalUrls(){proposalUrls.forEach(u=>URL.revokeObjectURL(u));proposalUrls=[]}
+function proposalDB(){return new Promise((resolve,reject)=>{
+  if(!("indexedDB" in window)){reject(new Error("IndexedDB is not available in this browser."));return}
+  const req=indexedDB.open(PDB_NAME,PDB_VERSION);
+  req.onupgradeneeded=()=>{const db=req.result;let st;if(!db.objectStoreNames.contains(PDB_STORE))st=db.createObjectStore(PDB_STORE,{keyPath:"id"});else st=req.transaction.objectStore(PDB_STORE);if(!st.indexNames.contains("clientId"))st.createIndex("clientId","clientId",{unique:false})};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error("Could not open proposal storage."));
+})}
+async function putProposal(record){const db=await proposalDB();return new Promise((resolve,reject)=>{const tx=db.transaction(PDB_STORE,"readwrite");tx.objectStore(PDB_STORE).put(record);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{const e=tx.error;db.close();reject(e||new Error("Could not save proposal PDF."))}})}
+async function getClientProposals(clientId){const db=await proposalDB();return new Promise((resolve,reject)=>{const tx=db.transaction(PDB_STORE,"readonly"),req=tx.objectStore(PDB_STORE).index("clientId").getAll(clientId);req.onsuccess=()=>{const a=req.result||[];db.close();resolve(a.sort((x,y)=>String(y.uploadedAt).localeCompare(String(x.uploadedAt))))};req.onerror=()=>{const e=req.error;db.close();reject(e||new Error("Could not load proposal PDFs."))}})}
+async function removeProposal(id){const db=await proposalDB();return new Promise((resolve,reject)=>{const tx=db.transaction(PDB_STORE,"readwrite");tx.objectStore(PDB_STORE).delete(id);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{const e=tx.error;db.close();reject(e||new Error("Could not delete proposal PDF."))}})}
+async function removeClientProposals(clientId){const files=await getClientProposals(clientId);for(const f of files)await removeProposal(f.id)}
+async function renderProposalFiles(){
+  const host=$("proposalList"),count=$("proposalCount");if(!host||!CUR)return;
+  const clientId=CUR.id;clearProposalUrls();host.innerHTML='<p class="mu">Loading proposal files…</p>';
+  try{
+    const files=await getClientProposals(clientId);if(!CUR||CUR.id!==clientId||!$("proposalList"))return;
+    count.textContent=files.length+" file"+(files.length===1?"":"s");
+    if(!files.length){host.innerHTML='<p class="mu">No proposal PDF uploaded for this client yet.</p>';return}
+    host.innerHTML=files.map(f=>{const url=URL.createObjectURL(f.blob);proposalUrls.push(url);const kb=Math.max(1,Math.round((f.size||0)/1024));return `<div class="proposal-file"><div class="meta"><b>📄 ${esc(f.name)}</b><div class="mu">${kb} KB · Added ${new Date(f.uploadedAt).toLocaleDateString("en-IN")}</div></div><div class="actions"><a class="btn g" href="${url}" target="_blank" rel="noopener">View PDF</a><a class="btn" href="${url}" download="${esc(f.name)}">Download</a>${PM?"":`<button class="btn d" data-pdel="${esc(f.id)}">Delete</button>`}</div></div>`}).join("");
+  }catch(e){if(host)host.innerHTML='<p style="color:var(--er)">Proposal storage could not be opened. Please use an updated browser.</p>';console.error(e)}
+}
+const K="crm_clients_v2";let D=[],CUR=null,PM=false;
+const $=i=>document.getElementById(i);
+const iso=d=>d.toISOString().slice(0,10);
+const tod=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const off=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>s?new Date(s+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"-";
+const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;const i=SV.indexOf(n);return i>=0?i*45+250:h};
+function seed(){return[]}
+function load(){try{const r=localStorage.getItem(K);if(r)return JSON.parse(r);const o=localStorage.getItem("crm_clients_v1");if(o)return JSON.parse(o).map(c=>({...c,services:c.services.map(v=>({n:v.n,t:v.d||""}))}))}catch(e){}return seed()}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function status(c){const t=tod();if(!c.start||!c.end)return"Active";if(c.start>t)return"Upcoming";if(c.end<t)return"Ended";return(new Date(c.end)-new Date(t))/864e5<=30?"Expiring":"Active"}
+function prog(c){const a=new Date(c.start),b=new Date(c.end),n=new Date();const p=(n-a)/(b-a);return isFinite(p)?Math.max(0,Math.min(1,p)):0}
+function left(c){const d=Math.ceil((new Date(c.end)-new Date(tod()))/864e5);return isNaN(d)?"":d<0?`Renewal overdue by ${-d} days`:d===0?"Renewal today":`${d} days to renewal`}
+function render(){
+const q=$("q").value.toLowerCase(),fs=$("fs").value,fv=$("fv").value;
+const cnt={Active:0,Expiring:0,Ended:0,Upcoming:0};D.forEach(c=>cnt[status(c)]++);
+const run=D.filter(c=>["Active","Expiring"].includes(status(c)));
+$("stats").innerHTML=[["Total clients",D.length,"#5b3fd9"],["Active",cnt.Active,"#12805a"],["Renewal due in 30 days",cnt.Expiring,"#d99a1a"],["Ended",cnt.Ended,"#b3382c"],["Services running",run.reduce((a,c)=>a+c.services.length,0),"#d946a8"]].map((x,i)=>`<div class="st" data-i="${i}" tabindex="0" role="button" style="--c:${x[2]}"><b>${x[1]}</b><span>${x[0]}</span><em>Click to view</em></div>`).join("");
+const sc=SV.map(s=>[s,run.filter(c=>c.services.some(v=>v.n===s)).length]);const mx=Math.max(1,...sc.map(x=>x[1]));
+$("bars").innerHTML=sc.map(x=>`<div class="bar" style="--h:${hue(x[0])}"><span>${x[0]}</span><div><i style="width:${x[1]/mx*100}%"></i></div><b>${x[1]}</b></div>`).join("");
+const L=D.filter(c=>(!q||(c.name+c.contact).toLowerCase().includes(q))&&(!fs||status(c)===fs)&&(!fv||c.services.some(v=>v.n===fv)));
+$("grid").innerHTML=L.length?L.map(c=>{const s=status(c);return`<div class="card" data-o="${c.id}"><div class="top"><div class="av">${esc((c.name||"?")[0].toUpperCase())}</div><div><h3>${esc(c.name||"Untitled")}</h3><div class="mu">${esc(c.contact)}</div></div><span class="pill ${s}">${s}</span></div>
+<div class="pg"><i style="width:${prog(c)*100}%"></i></div><div class="dates"><span>${fmt(c.start)}</span><span>${left(c)}</span><span>${fmt(c.end)}</span></div>
+<div class="chips">${c.services.map(v=>`<span class="chip" style="--h:${hue(v.n)}">${esc(v.n)}</span>`).join("")||'<span class="mu">No services added yet</span>'}</div>
+${c.services.filter(v=>v.t).map(v=>`<div class="pv"><b>${esc(v.n)}:</b> ${esc(v.t)}</div>`).join("")}</div>`}).join(""):`<div class="empty">No clients here yet. Click Add client to onboard your first one.</div>`}
+function detail(){const c=CUR,ro=PM?"readonly":"";
+$("dt").textContent=c.name||"New client";
+const avail=SV.filter(s=>!c.services.some(v=>v.n===s));
+$("fb").innerHTML=`<div class="g2"><div><label>Client name</label><input data-k="name" value="${esc(c.name)}" ${ro}></div><div><label>Contact person / phone</label><input data-k="contact" value="${esc(c.contact)}" ${ro}></div></div>
+<div class="g2"><div><label>Start date</label><input type="date" data-k="start" value="${c.start}" ${PM?"disabled":""}></div><div><label>Renewal date</label><input type="date" data-k="end" value="${c.end}" ${PM?"disabled":""}></div></div>
+${c.services.map((v,i)=>`<div class="sc" style="--h:${hue(v.n)}"><header><h3>${esc(v.n)}</h3><button class="btn d no" data-r="${i}">Remove</button></header><textarea data-s="${i}" ${ro} placeholder="Paste or type what we delivered for ${esc(v.n)} here...">${esc(v.t)}</textarea></div>`).join("")}
+<section class="proposal-box"><header><h3>📑 Proposal Documents (PDF)</h3><span class="mu" id="proposalCount">0 files</span></header><div class="proposal-upload no"><input id="proposalInput" type="file" accept="application/pdf,.pdf" multiple><span class="mu">Upload one or more client proposal PDFs</span></div><div id="proposalList"><p class="mu">Loading proposal files…</p></div><p class="proposal-help">PDFs uploaded here stay attached to this client on this browser. You can view, download or remove them.</p></section>
+<div class="addrow no"><select id="ns"><option value="">Add a service...</option>${avail.map(s=>`<option>${s}</option>`).join("")}<option value="__c">Other (type a name)</option></select><button class="btn" id="na">Add service</button></div>
+<div class="no" style="margin-top:22px"><button class="btn d" id="del">Delete this client</button></div>`;
+$("fb").querySelectorAll("textarea").forEach(grow);renderProposalFiles()}
+function grow(t){t.style.height="auto";t.style.height=Math.max(110,t.scrollHeight+4)+"px"}
+function openC(c){CUR=c;detail();$("dlg").showModal();$("dlg").appendChild($("orb"))}
+$("addBtn").onclick=()=>{const c={id:Date.now(),name:"",contact:"",start:tod(),end:off(180),services:[]};D.unshift(c);openC(c)};
+$("cl").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("close",()=>{clearProposalUrls();document.body.appendChild($("orb"));if(CUR&&!(CUR.name||"").trim())D=D.filter(c=>c!==CUR);CUR=null;save();render()});
+$("fb").addEventListener("input",e=>{const t=e.target;if(t.dataset.k){CUR[t.dataset.k]=t.value;if(t.dataset.k==="name")$("dt").textContent=t.value||"New client"}
+if(t.dataset.s){CUR.services[t.dataset.s].t=t.value;grow(t)}save()});
+$("fb").addEventListener("change",async e=>{if(e.target.id!=="proposalInput"||!CUR)return;const files=[...e.target.files];if(!files.length)return;const clientId=CUR.id;let added=0;try{for(const f of files){if(f.type!=="application/pdf"&&!/\.pdf$/i.test(f.name)){alert("Only PDF files are allowed: "+f.name);continue}if(f.size>20*1024*1024){alert("This PDF is larger than 20 MB: "+f.name);continue}const id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+"_"+Math.random().toString(36).slice(2));await putProposal({id,clientId,name:f.name,size:f.size,uploadedAt:new Date().toISOString(),blob:f.slice(0,f.size,"application/pdf")});added++}if(added)await renderProposalFiles()}catch(err){alert("Could not save proposal PDF. Please check browser storage permissions and try again.");console.error(err)}e.target.value=""});
+$("fb").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.r!==undefined){CUR.services.splice(b.dataset.r,1);save();detail()}
+if(b.dataset.pdel){if(confirm("Delete this proposal PDF?")){try{await removeProposal(b.dataset.pdel);await renderProposalFiles()}catch(err){alert("Could not delete this PDF.");console.error(err)}}}
+if(b.id==="na"){let v=$("ns").value;if(v==="__c")v=(prompt("Service name")||"").trim();if(!v)return;CUR.services.push({n:v,t:""});save();detail()}
+if(b.id==="del"&&confirm("Delete this client permanently?")){const id=CUR.id;D=D.filter(c=>c!==CUR);CUR=null;try{await removeClientProposals(id)}catch(err){console.error(err)}$("dlg").close()}});
+$("grid").onclick=e=>{const c=e.target.closest(".card");if(c)openC(D.find(x=>x.id==c.dataset.o))};
+$("pmb").onclick=()=>{PM=!PM;document.body.classList.toggle("pm",PM);$("pmb").textContent=PM?"Edit mode":"Present view"};
+["q","fs","fv"].forEach(i=>$(i).addEventListener("input",render));
+$("fv").innerHTML+=SV.map(s=>`<option>${s}</option>`).join("");
+const am=(s,m)=>{const d=new Date(s);d.setUTCMonth(d.getUTCMonth()+m);return iso(d)};
+const mk=(id,name,biz,start,sv,end)=>{let mx='';const services=sv.map(([n,m,t,s0])=>{const s=s0||start;let x=t;if(m){const e=am(s,m);if(e>mx)mx=e;x+=`\nDuration: ${m} month${m>1?'s':''} (${fmt(s)} to ${fmt(e)})`}else x+=`\nStarted: ${fmt(s)}`;return{n,t:x}});return{id,name,contact:'Business: '+biz,start,end:end||mx||am(start,1),services}};
+const L='Landing page + Meta Ads',LG='Lead Generation',H='\n100 leads only',P='15–16 pieces of content: 7–8 reels, 2 carousels, rest static posts',M='15 pieces of content per month (reels / static posts / carousels)',G='GMB for 3 months';
+const IMP=[
+mk(1001,'Dr Priyanka','The Wellness Studio by Dr Priyanka','2026-11-13',[[LG,3,L],['SMM',3,P]]),
+mk(1002,'Neelam','Dietitian','2026-11-04',[[LG,3,L],['Virtual Assistant',0,'100 leads only'],['SMM',1,P]]),
+mk(1003,'Rajesh Kumar','AZ-OG Makhana','2026-11-04',[[LG,3,'Landing page (product listing) + Meta Ads'],['SMM',3,'15–20 social media posts'],['GMB',3,G]]),
+mk(1004,'Aishwarya','Dietitian','2026-10-31',[[LG,3,L],['Virtual Assistant',0,'100 leads only']]),
+mk(1005,'Arti Chaudhary','Dietitian','2026-10-24',[['SMM',1,'15 pieces of content: 8 reels, 2 carousels, 5 static posts']]),
+mk(1006,'Akansha','Altitude travel','2026-09-14',[[LG,3,L],['Virtual Assistant',0,'100 leads only'],['SMM',3,'15 pieces of content: 8/9 reels, 2 carousels, rest static posts'],['GMB',3,G],['Website',0,'1 website (one time)']]),
+mk(1007,'Sheenum','jas skinmaths','2026-09-14',[[LG,3,L],['SMM',1,'15–18 pieces of content per month (reels / static posts / carousels)'],['Website',0,'Complete website design and development (one time)']]),
+mk(1008,'sanjeev kumar pandey','Vedik Kundli Expert','2026-09-11',[[LG,3,L]]),
+mk(1009,'Dr. Dipali Thakare','Dipali Thakare (new create)','2026-08-22',[[LG,3,L],['Virtual Assistant',0,'250 leads only'],['SMM',1,M]]),
+mk(1010,'Dt.Madhu','@madhu.singh_2305','2026-08-21',[['SMM',0,'5–7 edited reels\n6–8 carousel / static posts\nBasic content suggestions']]),
+mk(1011,'Dr. Rahul Gangwar','RELIEF PHYSIOTHERAPY','2026-09-05',[[LG,3,L],['SMM',1,M],['SEO',0,'Local SEO (one time)']]),
+mk(1012,'Ankita pareek','bright feild','2026-09-15',[[LG,3,L],['SMM',1,M]]),
+mk(1013,'Abhijit nayar','Abhijit nayar','2026-08-05',[['SMM',3,'60 reels only'],[LG,3,L,'2026-11-11']]),
+mk(1014,'Nidhi','Nidhi','2026-10-19',[[LG,3,L],['Virtual Assistant',0,'100 leads only'],['SMM',1,M]]),
+mk(1015,'Dt. Poorvi Agarwal','@decodeddietbypoorvi','2026-08-12',[[LG,6,L]]),
+mk(1016,'Bhavesh','Pranic yoga classes','2026-10-19',[[LG,3,L],['Virtual Assistant',0,'100 leads only']]),
+];
+D=load().filter(c=>c.id>10&&c.name&&c.name.trim());
+try{if(!localStorage.getItem('crm_imp3')){D=D.filter(c=>c.id<1001||c.id>1017);D=[...D,...IMP];localStorage.setItem('crm_imp3','1')}}catch(e){if(!D.length)D=IMP.slice()}
+save();render();
+document.addEventListener("pointermove",e=>{const o=$("orb");o.style.transform=`translate(${e.clientX-17}px,${e.clientY-17}px)`;o.style.opacity=1;const t=e.target.closest?e.target.closest(".card,.st,.panel,.sc"):null;if(t){const r=t.getBoundingClientRect();t.style.setProperty("--mx",(e.clientX-r.left)+"px");t.style.setProperty("--my",(e.clientY-r.top)+"px")}});
+document.addEventListener("mouseleave",()=>{$("orb").style.opacity=0});
+const row=c=>{const s=status(c);return`<div class="li" data-o="${c.id}"><div class="av">${esc((c.name||"?")[0].toUpperCase())}</div><div><div class="nm">${esc(c.name)}</div><div class="mu">${fmt(c.start)} to ${fmt(c.end)} · ${left(c)}</div><div class="chips" style="margin:6px 0 0">${c.services.map(v=>`<span class="chip" style="--h:${hue(v.n)}">${esc(v.n)}</span>`).join("")}</div></div><span class="pill ${s}">${s}</span></div>`};
+function openS(i){const T=[["All clients",()=>D],["Active clients",()=>D.filter(c=>status(c)==="Active")],["Renewal due in the next 30 days",()=>D.filter(c=>status(c)==="Expiring")],["Ended clients",()=>D.filter(c=>status(c)==="Ended")]];let h="";
+if(i<4){const L=T[i][1]();$("sdt").textContent=T[i][0]+" ("+L.length+")";h=L.length?L.map(row).join(""):'<p class="empty">No clients here.</p>'}
+else{const run=D.filter(c=>["Active","Expiring"].includes(status(c)));$("sdt").textContent="Services running now";const names=[...new Set([...SV,...run.flatMap(c=>c.services.map(v=>v.n))])];names.forEach(n=>{const L=run.filter(c=>c.services.some(v=>v.n===n));if(L.length)h+=`<div class="gh"><span class="chip" style="--h:${hue(n)}">${esc(n)}</span> ${L.length} client${L.length>1?"s":""}</div>`+L.map(row).join("")});if(!h)h='<p class="empty">No services running right now.</p>'}
+$("sb").innerHTML=h;$("sd").showModal();$("sd").appendChild($("orb"))}
+$("stats").addEventListener("click",e=>{const s=e.target.closest(".st");if(s)openS(+s.dataset.i)});
+$("stats").addEventListener("keydown",e=>{if(e.key==="Enter"){const s=e.target.closest(".st");if(s)openS(+s.dataset.i)}});
+$("sx").onclick=()=>$("sd").close();
+$("sd").addEventListener("close",()=>document.body.appendChild($("orb")));
+$("sb").onclick=e=>{const r=e.target.closest(".li");if(!r)return;const c=D.find(x=>x.id==r.dataset.o);$("sd").close();if(c)openC(c)};
+const PH='01f534a5e02d1bdb7c743998e2af245eb32931baa6636ec21f8e1af1f1f06505';
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function unlocked(){try{return sessionStorage.getItem('crm_ok')===PH||localStorage.getItem('crm_ok')===PH}catch(e){return false}}
+if(unlocked())$('lock').classList.add('hide');
+async function tryPw(){let h='';try{h=await sha($('pw').value)}catch(e){$('pe').textContent='This browser cannot check the password.';return}
+if(h===PH){try{sessionStorage.setItem('crm_ok',PH);if($('rm').checked)localStorage.setItem('crm_ok',PH)}catch(e){}$('lock').classList.add('hide');$('pw').value='';$('pe').textContent=''}else{$('pe').textContent='Wrong password. Try again.';$('pw').select()}}
+$('go').onclick=tryPw;$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')tryPw()});
+$('lkb').onclick=()=>{try{sessionStorage.removeItem('crm_ok');localStorage.removeItem('crm_ok')}catch(e){}$('lock').classList.remove('hide');$('pw').focus()};
+let tt;document.addEventListener("input",e=>{const t=e.target;if(!t.matches("input,textarea"))return;t.classList.add("typing");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("typing"),700)});
+</script></body></html>
